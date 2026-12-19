@@ -4131,11 +4131,11 @@ accent_noad: begin print_esc("accent");
        and (math_type(nucleus(p))<>math_jchar)
        and (math_type(nucleus(p))<>math_text_jchar) then
     flush_node_list(info(nucleus(p)));
-  if math_type(supscr(p))>=sub_box
+  if (math_type(supscr(p))>=sub_box)
        and (math_type(supscr(p))<>math_jchar)
        and (math_type(supscr(p))<>math_text_jchar) then
     flush_node_list(info(supscr(p)));
-  if math_type(subscr(p))>=sub_box
+  if (math_type(subscr(p))>=sub_box)
        and (math_type(subscr(p))<>math_jchar)
        and (math_type(subscr(p))<>math_text_jchar) then
     flush_node_list(info(subscr(p)));
@@ -8044,7 +8044,7 @@ begin if not is_char_node(tail)and(type(tail)=disp_node) then
   else disp_dimen(tail):=disp;
   end
 else
-  if disp<>0 or not disp_called then
+  if (disp<>0) or (not disp_called) then
     begin prev_node:=tail; tail_append(get_node(small_node_size));
     type(tail):=disp_node; disp_dimen(tail):=disp; prev_disp:=disp;
     disp_called:=true
